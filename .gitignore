@@ -3,6 +3,8 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.pnpm-store/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -19,3 +21,30 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Python y herramientas de desarrollo
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Documentos, corpus, pesos y resultados locales
+/storage/**
+!/storage/**/
+!/storage/**/.gitkeep
+/experiments/datasets/**
+!/experiments/datasets/**/
+!/experiments/datasets/**/.gitkeep
+/experiments/results/**
+!/experiments/results/**/
+!/experiments/results/**/.gitkeep
+*.safetensors
+*.onnx
+*.pt
+*.pth

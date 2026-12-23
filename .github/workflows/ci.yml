@@ -1,0 +1,34 @@
+name: Verificación de SemantiQ
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/setup.py
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: backend/.venv/bin/python -m pytest -q backend/tests
+      - run: docker compose config --quiet
+      - run: docker compose up -d --wait db
+      - name: Verificar extensión vector y migraciones
+        run: |
+          docker compose exec -T db psql -U semantiq -d semantiq -v ON_ERROR_STOP=1 -c "SELECT '[1,2]'::vector;"
+          cd backend
+          .venv/bin/python -m alembic upgrade head
+      - if: always()
+        run: docker compose down

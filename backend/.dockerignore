@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!app/**
+!migrations/**
+!alembic.ini
+**/__pycache__/
+**/*.pyc
